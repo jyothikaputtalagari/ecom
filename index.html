@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ShopEase - Online Store</title>
+
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-light bg-light shadow-sm">
+  <div class="container">
+    <a class="navbar-brand fw-bold text-primary" href="#">Joe-MART</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <form class="d-flex ms-auto me-3">
+        <input class="form-control me-2" type="search" id="searchInput" placeholder="Search products...">
+      </form>
+      <ul class="navbar-nav">
+        <li class="nav-item"><a class="nav-link active" href="#">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="#">Shop</a></li>
+        <li class="nav-item"><a class="nav-link" href="#">Contact</a></li>
+      </ul>
+      <button class="btn btn-outline-dark ms-3">
+        <i class="bi bi-cart"></i> Cart (0)
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- Hero Section -->
+<section class="py-5 text-center bg-light">
+  <div class="container">
+    <h1 class="display-5 fw-bold text-success">Shop The Latest Trends</h1>
+    <p class="lead text-muted">Quality products at unbeatable prices</p>
+    <a href="#" class="btn btn-primary btn-lg">Explore Now</a>
+  </div>
+</section>
+
+<!-- Category Filters -->
+<div class="container py-4 text-center">
+  <button class="btn btn-outline-primary m-2 filter-btn active" data-category="all">All</button>
+  <button class="btn btn-outline-primary m-2 filter-btn" data-category="fashion">Fashion</button>
+  <button class="btn btn-outline-primary m-2 filter-btn" data-category="electronics">Electronics</button>
+  <button class="btn btn-outline-primary m-2 filter-btn" data-category="accessories">Accessories</button>
+</div>
+
+<!-- Product Section -->
+<section class="py-5">
+  <div class="container">
+    <div class="row g-4" id="productContainer">
+
+      <!-- Product 1 -->
+      <div class="col-md-3 product" data-category="fashion">
+        <div class="card h-100 text-center">
+          <img src="images/sneakers.jpg" class="card-img-top" alt="Sneakers">
+          <div class="card-body">
+            <h5 class="card-title">Stylish Sneakers</h5>
+            <p class="card-text text-muted">₹1,999</p>
+            <button class="btn btn-outline-primary view-btn" data-bs-toggle="modal" data-bs-target="#productModal" data-title="Stylish Sneakers" data-price="₹1,999" data-img="img/product1.jpg" data-desc="Comfortable and trendy sneakers perfect for daily wear.">View Details</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 2 -->
+      <div class="col-md-3 product" data-category="electronics">
+        <div class="card h-100 text-center">
+          <img src="images/watch.jpg" class="card-img-top" alt="Smart Watch">
+          <div class="card-body">
+            <h5 class="card-title">Smart Watch</h5>
+            <p class="card-text text-muted">₹3,499</p>
+            <button class="btn btn-outline-primary view-btn" data-bs-toggle="modal" data-bs-target="#productModal" data-title="Smart Watch" data-price="₹3,499" data-img="img/product2.jpg" data-desc="Track your health and stay connected with this stylish smartwatch.">View Details</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 3 -->
+      <div class="col-md-3 product" data-category="accessories">
+        <div class="card h-100 text-center">
+          <img src="images/headphones.jpg" class="card-img-top" alt="Headphones">
+          <div class="card-body">
+            <h5 class="card-title">Wireless Headphones</h5>
+            <p class="card-text text-muted">₹2,799</p>
+            <button class="btn btn-outline-primary view-btn" data-bs-toggle="modal" data-bs-target="#productModal" data-title="Wireless Headphones" data-price="₹2,799" data-img="img/product3.jpg" data-desc="Crystal-clear sound with noise cancellation feature.">View Details</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 4 -->
+      <div class="col-md-3 product" data-category="fashion">
+        <div class="card h-100 text-center">
+          <img src="images/tshirt.jpg" class="card-img-top" alt="T-Shirt">
+          <div class="card-body">
+            <h5 class="card-title">Casual T-Shirt</h5>
+            <p class="card-text text-muted">₹899</p>
+            <button class="btn btn-outline-primary view-btn" data-bs-toggle="modal" data-bs-target="#productModal" data-title="Casual T-Shirt" data-price="₹899" data-img="img/product4.jpg" data-desc="Soft cotton t-shirt, available in multiple colors.">View Details</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- Product Details Modal -->
+<div class="modal fade" id="productModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="modalTitle">Product Details</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body text-center">
+        <img id="modalImage" src="" class="img-fluid mb-3" alt="">
+        <h5 id="modalPrice" class="text-primary"></h5>
+        <p id="modalDesc" class="text-muted"></p>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-primary">Add to Cart</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Footer -->
+<footer class="bg-dark text-white py-4 mt-5">
+  <div class="container text-center">
+    <p class="mb-0">© 2025 ShopEase. All rights reserved.</p>
+  </div>
+</footer>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- Custom JS -->
+<script>
+  // 🔹 Category Filter
+  const filterBtns = document.querySelectorAll('.filter-btn');
+  const products = document.querySelectorAll('.product');
+
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      filterBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const category = btn.getAttribute('data-category');
+
+      products.forEach(p => {
+        if (category === 'all' || p.getAttribute('data-category') === category) {
+          p.style.display = 'block';
+        } else {
+          p.style.display = 'none';
+        }
+      });
+    });
+  });
+
+  // 🔹 Search Filter
+  document.getElementById('searchInput').addEventListener('keyup', function() {
+    const value = this.value.toLowerCase();
+    products.forEach(p => {
+      const title = p.querySelector('.card-title').textContent.toLowerCase();
+      p.style.display = title.includes(value) ? 'block' : 'none';
+    });
+  });
+
+  // 🔹 Modal Details
+  const viewBtns = document.querySelectorAll('.view-btn');
+  const modalTitle = document.getElementById('modalTitle');
+  const modalPrice = document.getElementById('modalPrice');
+  const modalImage = document.getElementById('modalImage');
+  const modalDesc = document.getElementById('modalDesc');
+
+  viewBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      modalTitle.textContent = btn.getAttribute('data-title');
+      modalPrice.textContent = btn.getAttribute('data-price');
+      modalImage.src = btn.getAttribute('data-img');
+      modalDesc.textContent = btn.getAttribute('data-desc');
+    });
+  });
+</script>
+
+</body>
+</html>
